@@ -1,0 +1,236 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build: datamachine (core)",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}/datamachine\" && ./build.sh",
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Build: datamachine-events",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}/datamachine-events\" && ./build.sh",
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Build: datamachine-recipes",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}/datamachine-recipes\" && ./build.sh",
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Build: datamachine-migration",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}/datamachine-migration\" && ./build.sh",
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Build: datamachine-multisite",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}/datamachine-multisite\" && ./build.sh",
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Build: datamachine-bot",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}/datamachine-bot\" && ./build.sh",
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Build: datamachine-theme",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}/datamachine-theme\" && npm run build",
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Build All Plugins",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}\" && for dir in datamachine datamachine-events datamachine-recipes datamachine-migration datamachine-multisite datamachine-bot; do echo \"\\n🏗️  Building $dir...\"; cd \"$dir\" && ./build.sh && cd .. || exit 1; done && echo \"\\n✅ All builds complete!\"",
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Dev: datamachine-events - Calendar block (webpack)",
+			"type": "npm",
+			"script": "build",
+			"path": "datamachine-events/inc/Blocks/Calendar",
+			"group": "build",
+			"problemMatcher": [],
+			"detail": "webpack --mode=production"
+		},
+		{
+			"label": "Dev: datamachine-events - Calendar block watch",
+			"type": "npm",
+			"script": "start",
+			"path": "datamachine-events/inc/Blocks/Calendar",
+			"group": "build",
+			"isBackground": true,
+			"problemMatcher": {
+				"pattern": {
+					"regexp": "^.*$",
+					"line": 0
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "^.*webpack.*",
+					"endsPattern": "^.*webpack.*finished.*"
+				}
+			}
+		},
+		{
+			"label": "Dev: datamachine-events - EventDetails block (wp-scripts)",
+			"type": "npm",
+			"script": "build",
+			"path": "datamachine-events/inc/Blocks/EventDetails",
+			"group": "build",
+			"problemMatcher": [],
+			"detail": "wp-scripts build"
+		},
+		{
+			"label": "Dev: datamachine-events - EventDetails block watch",
+			"type": "npm",
+			"script": "start",
+			"path": "datamachine-events/inc/Blocks/EventDetails",
+			"group": "build",
+			"isBackground": true,
+			"problemMatcher": {
+				"pattern": {
+					"regexp": "^.*$",
+					"line": 0
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "^.*@wordpress/scripts.*",
+					"endsPattern": "^.*@wordpress/scripts.*finished.*"
+				}
+			}
+		},
+		{
+			"label": "Dev: datamachine - npm build",
+			"type": "npm",
+			"script": "build",
+			"path": "datamachine",
+			"group": "build",
+			"problemMatcher": []
+		},
+		{
+			"label": "Dev: datamachine-recipes - npm build",
+			"type": "npm",
+			"script": "build",
+			"path": "datamachine-recipes",
+			"group": "build",
+			"problemMatcher": []
+		},
+		{
+			"label": "Dev: datamachine-theme - build",
+			"type": "npm",
+			"script": "build",
+			"path": "datamachine-theme",
+			"group": "build",
+			"problemMatcher": []
+		},
+		{
+			"label": "Dev: datamachine-theme - watch",
+			"type": "npm",
+			"script": "start",
+			"path": "datamachine-theme",
+			"group": "build",
+			"isBackground": true,
+			"problemMatcher": {
+				"pattern": {
+					"regexp": "^.*$",
+					"line": 0
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "^.*@wordpress/scripts.*",
+					"endsPattern": "^.*compiled.*successfully.*"
+				}
+			}
+		},
+		{
+			"label": "Test: datamachine - PHP Unit Tests",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}/datamachine\" && composer run test",
+			"group": "test",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Test: datamachine-events - PHP Unit Tests",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}/datamachine-events\" && composer run test",
+			"group": "test",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Lint: datamachine - format & lint",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}/datamachine\" && npm run format && npm run lint:js && npm run lint:style",
+			"group": "test",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Lint: datamachine-theme - format & lint",
+			"type": "shell",
+			"command": "cd \"${workspaceFolder}/datamachine-theme\" && npm run format && npm run lint:js && npm run lint:css",
+			"group": "test",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		}
+	]
+}
